@@ -1,0 +1,24 @@
+# Файл сдачи: ссылка на GitHub-репозиторий не должна попадать в репозиторий
+Assets/TradeLife_53447_Репозиторий.txt
+Assets/TradeLife_53447_Репозиторий.txt.meta
+
+# Unity сгенерированные каталоги
+[Ll]ibrary/
+[Tt]emp/
+[Ll]ogs/
+[Oo]bj/
+[Bb]uild/
+[Mm]emory/
+[Ss]priteAtlas/
+
+# Не нужные для сдачи: пользовательские настройки и сгенерированные решения
+UserSettings/
+*.csproj
+*.slnx
+.vscode/
+
+# Мусорные служебные файлы проекта
+Assets/Chesters/я.txt
+Assets/Chesters/я.txt.meta
+Assets/Prefabs/Chesters/я.txt
+Assets/Prefabs/Chesters/я.txt.meta

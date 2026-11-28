@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56c571852f92d834cb0cd3882b21768c, type: 3}
+  m_Name: DummySettings
+  m_EditorClassIdentifier: Assembly-CSharp::DummySettings
+  dummyPrefabs:
+  - {fileID: 8486658532163319768, guid: d363b3eaef6b18343a46e1f5eec98eaa, type: 3}
+  clothingPool: []
+  nameParts:
+  - "\u0411\u043E\u043C \u0411\u043E\u043C"
+  minCoefficient: 1
+  maxCoefficient: 1.5
+  dialogueFiles:
+  - {fileID: 4900000, guid: a9f2ed87808a9b5479b484f85caf69a5, type: 3}

@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe9002009c83e54cae840a28bd28dc4, type: 3}
+  m_Name: Protesator
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  characterId: proteznik
+  displayName: Jorj
+  prefab: {fileID: 8486658532163319768, guid: 9dff85998a8dc7c4294531f10b1ce73f, type: 3}
+  clothingPool: []
+  dialogueFile: {fileID: 4900000, guid: e6fe12cbdf67fba43bf0aea5ea32a5d3, type: 3}
+  tradeCoefficient: 1.2
+  isMerchant: 1
+  merchantInventory:
+  - {fileID: 3247160309164833006, guid: d621d9950bb4f224fb971b66882e8e77, type: 3}
+  - {fileID: 2400305680420371630, guid: a16ca834dc836f34898f03959e400f79, type: 3}
+  - {fileID: 5683972397844502854, guid: e1e4da75c5bac6d428ed7a250c054d1c, type: 3}
+  - {fileID: 4813059342012724250, guid: 948ce28557ab74f4a982b9b9d0c5b3ba, type: 3}
+  - {fileID: 8359460425920199219, guid: 839ea3b6ffea2394ba47b22dc6af1228, type: 3}
+  - {fileID: 2048881161637517652, guid: 33a36cbdf577d6843957ce18ebc95711, type: 3}
+  - {fileID: 6400279854610909548, guid: 75e4433c232b65a49b874ba41e056a13, type: 3}
+  - {fileID: 4418637792213297517, guid: fcc3a8ea900abcb42a45bea6f466db59, type: 3}
+  - {fileID: 1634949175086030429, guid: 1a3eccc1c5b8b09478c6f3264a7c6e30, type: 3}
+  merchantMarkup: 1.5
+  isMainCharacter: 1
+  randomWeight: 1
+  activeTime: 2
