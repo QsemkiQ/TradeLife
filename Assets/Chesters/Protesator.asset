@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Jorj
   prefab: {fileID: 8486658532163319768, guid: 9dff85998a8dc7c4294531f10b1ce73f, type: 3}
   clothingPool: []
-  dialogueFile: {fileID: 4900000, guid: e6fe12cbdf67fba43bf0aea5ea32a5d3, type: 3}
+  dialogueFile: {fileID: 4900000, guid: 0f1e2d3c4b5a69788796a5b4c3d2e1f0, type: 3}
   tradeCoefficient: 1.2
   isMerchant: 1
   merchantInventory:

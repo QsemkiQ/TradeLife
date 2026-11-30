@@ -11,6 +11,8 @@ public class BasketItemRow : MonoBehaviour, IPointerClickHandler
     public TMP_Text priceValueText;
     public TMP_Text rangeHintText;
 
+    [SerializeField] private RectTransform sliderRect;
+
     private TradeSystem.BasketItem item;
     private TradeSystem trade;
     private bool buyMode;
@@ -29,6 +31,7 @@ public class BasketItemRow : MonoBehaviour, IPointerClickHandler
 
         if (priceSlider != null)
         {
+            sliderRect = priceSlider.transform as RectTransform;
             priceSlider.minValue = min;
             priceSlider.maxValue = max;
             priceSlider.wholeNumbers = true;
@@ -45,10 +48,15 @@ public class BasketItemRow : MonoBehaviour, IPointerClickHandler
             priceSlider.onValueChanged.AddListener(OnSliderChanged);
         }
 
+        if (buyMode && sliderRect != null)
+            sliderRect.gameObject.SetActive(false);
+        else if (sliderRect != null)
+            sliderRect.gameObject.SetActive(true);
+
         UpdatePriceLabel(item.playerPrice);
 
         if (rangeHintText != null)
-            rangeHintText.text = buyMode ? "цена" : $"{min:F0} – {max:F0}";
+            rangeHintText.text = buyMode ? "Цена" : $"От {min:F0} До {max:F0}";
     }
 
     // Клик по строке в магазине покупает один предмет.

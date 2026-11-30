@@ -14,6 +14,8 @@ public class SceneFader : MonoBehaviour
 
     private bool isFading;
 
+    public bool IsFading => isFading;
+
     void Awake()
     {
         if (Instance != null && Instance != this)

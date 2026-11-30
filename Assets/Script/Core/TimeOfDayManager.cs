@@ -19,6 +19,10 @@ public class TimeOfDayManager : MonoBehaviour
     public event Action<int> OnHourChanged;
     public event Action<bool> OnDayNightChanged;   // true = день
 
+    [Header("Пауза")]
+    [Tooltip("Если включено, игровое время стоит на месте")]
+    public bool paused = false;
+
     public int Hour { get; private set; }
     public int Minute { get; private set; }
     public bool IsDay => Hour >= dayStartHour && Hour < nightStartHour;
@@ -44,6 +48,8 @@ public class TimeOfDayManager : MonoBehaviour
 
     private void Update()
     {
+        if (paused) return;
+
         timer += Time.deltaTime;
         if (timer < secondsPerGameMinute) return;
 
@@ -66,8 +72,18 @@ public class TimeOfDayManager : MonoBehaviour
 
     public void SetTime(int h, int m)
     {
+        int oldHour = Hour;
         Hour = Mathf.Clamp(h, 0, 23);
         Minute = Mathf.Clamp(m, 0, 59);
+
         OnTimeChanged?.Invoke(Hour, Minute);
+        if (Hour != oldHour) OnHourChanged?.Invoke(Hour);
+
+        bool nowDay = IsDay;
+        if (nowDay != wasDay)
+        {
+            wasDay = nowDay;
+            OnDayNightChanged?.Invoke(nowDay);
+        }
     }
 }

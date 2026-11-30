@@ -30,6 +30,7 @@ public class GridDrag2D : MonoBehaviour
 
     public string ItemName => itemName;
     public int MarketPrice => marketPrice;
+    public Vector2Int ItemSize => itemSize;
 
     [Header("Подсветка и слой при перетаскивании")]
     [SerializeField] private int dragSortingOrder = 1;
@@ -319,6 +320,51 @@ public class GridDrag2D : MonoBehaviour
         }
 
         return true;
+    }
+
+    // Проверяет, поместится ли предмет с заданным размером в свободную ячейку.
+    public bool CanFit(int width, int height)
+    {
+        int w = Mathf.Max(1, width);
+        int h = Mathf.Max(1, height);
+
+        int maxX = Mathf.Max(minCell.x, maxCell.x - (w - 1));
+        int maxY = Mathf.Max(minCell.y, maxCell.y - (h - 1));
+
+        for (int y = minCell.y; y <= maxY; y++)
+        {
+            for (int x = minCell.x; x <= maxX; x++)
+            {
+                var rect = new RectInt(x, y, w, h);
+                if (useBounds &&
+                    (rect.xMin < minCell.x || rect.yMin < minCell.y ||
+                     rect.xMax - 1 > maxCell.x || rect.yMax - 1 > maxCell.y))
+                    continue;
+
+                bool free = true;
+                foreach (var item in AllItems)
+                {
+                    if (item == this) continue;
+
+                    var otherRect = new RectInt(
+                        item.anchorCell.x,
+                        item.anchorCell.y,
+                        item.itemSize.x,
+                        item.itemSize.y
+                    );
+
+                    if (rect.Overlaps(otherRect))
+                    {
+                        free = false;
+                        break;
+                    }
+                }
+
+                if (free) return true;
+            }
+        }
+
+        return false;
     }
 
     private void UpdateVisual(bool isValid)

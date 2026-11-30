@@ -58,6 +58,17 @@ public class NPCSpawner : MonoBehaviour
         if (UnityEngine.Random.value <= spawnChancePerCheck) SpawnRandom();
     }
 
+    // Мгновенно убирает всех NPC со сцены при смене фазы суток.
+    public void DespawnAll()
+    {
+        foreach (var npc in alive.ToArray())
+            if (npc != null) Destroy(npc.gameObject);
+
+        alive.Clear();
+        currentNPCs = 0;
+        CurrentNPC = null;
+    }
+
     // === Гарантированный вызов из другого скрипта ===
     public NPCController ForceSpawn(string characterId)
     {
@@ -228,6 +239,7 @@ public class NPCSpawner : MonoBehaviour
         // Dummy не должен стоять вечно и занимать слот: через время он уходит сам.
         if (dummyLifetime > 0f) npc.LeaveNow(dummyLifetime);
 
+        NotifySpawned(npc);
         return npc;
     }
 
@@ -239,6 +251,7 @@ public class NPCSpawner : MonoBehaviour
         if (npc == null) return null;
 
         npc.Initialize(data);
+        NotifySpawned(npc);
         return npc;
     }
 
@@ -255,8 +268,13 @@ public class NPCSpawner : MonoBehaviour
             currentNPCs = Mathf.Max(0, currentNPCs - 1);
             alive.Remove(npc);
         };
+    }
 
-        OnNPCSpawned?.Invoke(npc);
+    // Событие поднимаем только после Initialize/InitializeDummy,
+    // иначе ночной режим применяется к NPC, который ещё не получил данные.
+    private void NotifySpawned(NPCController npc)
+    {
+        if (npc != null) OnNPCSpawned?.Invoke(npc);
     }
 
     private string GenerateName(string[] parts) =>

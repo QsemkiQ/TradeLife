@@ -51,6 +51,7 @@ public class TradeUI : MonoBehaviour
         {
             trade.OnBasketChanged -= Refresh;
             trade.OnTradeResult -= HandleTradeResult;
+            trade.OnSaleCompleted -= HandleSaleCompleted;
         }
 
         if (wallet != null)
@@ -87,6 +88,7 @@ public class TradeUI : MonoBehaviour
             {
                 trade.OnBasketChanged += Refresh;
                 trade.OnTradeResult += HandleTradeResult;
+                trade.OnSaleCompleted += HandleSaleCompleted;
             }
         }
 
@@ -143,7 +145,7 @@ public class TradeUI : MonoBehaviour
             textRt.offsetMax = Vector2.zero;
 
             var label = textGo.AddComponent<TextMeshProUGUI>();
-            label.text = "✕";
+            label.text = "Х";
             label.fontSize = 30f;
             label.alignment = TextAlignmentOptions.Center;
             label.color = Color.white;
@@ -171,7 +173,8 @@ public class TradeUI : MonoBehaviour
             return;
         }
 
-        isMerchantMode = npc.Data != null && npc.Data.isMerchant;
+        // Ночной клиент всегда покупает у игрока, даже если днём он мерчант.
+        isMerchantMode = npc.Data != null && npc.Data.isMerchant && !npc.IsNightCustomer;
         CurrentNpc = npc;
 
         trade.BeginTrade(npc);
@@ -185,12 +188,14 @@ public class TradeUI : MonoBehaviour
 
         if (isMerchantMode)
         {
-            SetResult("Нажми на предмет в списке, чтобы купить его");
+            SetResult("Товар Куплен");
             LoadMerchantInventory(npc);
         }
         else
         {
             trade.ClearBasket();
+            if (npc.IsNightCustomer)
+                SetResult($"Ночной клиент. Риск обмана: {npc.ScamChance * 100f:F0}%. Можно просить больше рынка.");
         }
 
         Refresh();
@@ -206,8 +211,8 @@ public class TradeUI : MonoBehaviour
         isMerchantMode = false;
         SetResult("");
 
-        // Обычный прохожий (dummy) после торговли уходит и освобождает место.
-        if (npc != null && npc.IsDummy) npc.LeaveNow(1.5f);
+        // Обычный клиент (dummy) или продавец после торговли уходит и освобождает место.
+        if (npc != null) npc.LeaveNow(1.5f);
     }
 
     private void LoadMerchantInventory(NPCController npc)
@@ -242,19 +247,31 @@ public class TradeUI : MonoBehaviour
         if (isMerchantMode)
         {
             int bought = trade.BuyAllAffordable();
-            SetResult(bought > 0
-                ? $"✔ Куплено предметов: {bought}"
-                : "✘ Не хватает денег");
+            SetResult(bought > 0 ? $"Куплено {bought} Товар" : "Недостаточно Денег");
         }
         else
         {
             if (trade.Basket.Count == 0)
             {
-                SetResult("Корзина пуста: ПКМ по предмету в инвентаре");
+                SetResult("Корзина Пуста");
                 return;
             }
 
             trade.TrySellAll();
+        }
+    }
+
+    private void HandleSaleCompleted(NPCController npc, float offered, float paid, bool scammed)
+    {
+        if (npc == null) return;
+
+        if (scammed)
+        {
+            SetResult($"Обман! {paid:F0} РУБ Из {offered:F0} РУБ");
+        }
+        else if (npc.IsNightCustomer)
+        {
+            SetResult($"Ночная Сделка Закрыта Получено {paid:F0} РУБ");
         }
     }
 
@@ -264,15 +281,13 @@ public class TradeUI : MonoBehaviour
 
         if (isMerchantMode)
         {
-            SetResult(ok
-                ? $"✔ Куплено за {price:F0}₽"
-                : $"✘ Не хватает денег (нужно {price:F0}₽)");
+            SetResult(ok ? $"Товар Куплен За {price:F0} РУБ" : $"Недостаточно Денег Нужно {price:F0} РУБ");
             return;
         }
 
         SetResult(ok
-            ? $"✔ {npc.DisplayName} согласен!"
-            : $"✘ {npc.DisplayName}: максимум {price:F0}₽");
+            ? $"Товар {npc.DisplayName} Согласен"
+            : $"Товар {npc.DisplayName} Максимум {price:F0} РУБ");
     }
 
     private void SetActionLabel(string text)
@@ -287,7 +302,7 @@ public class TradeUI : MonoBehaviour
 
     private void UpdateWalletText(float money)
     {
-        if (walletText != null) walletText.text = $"Баланс: {money:F0}₽";
+        if (walletText != null) walletText.text = $"Баланс {money:F0} РУБ";
     }
 
     private void Refresh()

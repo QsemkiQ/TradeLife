@@ -16,9 +16,15 @@ public class NPCController : MonoBehaviour
     public bool IsDummy => Data == null;
     public bool IsLeaving { get; private set; }
 
+    // Ночной клиент: повышенный коэффициент и шанс обмануть игрока.
+    public bool IsNightCustomer { get; private set; }
+    public float ScamChance { get; private set; }
+
     public void Initialize(CharacterData data)
     {
         Data = data;
+        IsNightCustomer = false;
+        ScamChance = 0f;
         DisplayName = data != null ? data.displayName : "Незнакомец";
         TradeCoefficient = data != null ? data.tradeCoefficient : 1f;
         DialogueFile = data != null ? data.dialogueFile : null;
@@ -34,6 +40,8 @@ public class NPCController : MonoBehaviour
     public void InitializeDummy(string name, float coef, TextAsset dialogue, Sprite clothing)
     {
         Data = null;
+        IsNightCustomer = false;
+        ScamChance = 0f;
         DisplayName = name;
         TradeCoefficient = coef;
         DialogueFile = dialogue;
@@ -41,6 +49,15 @@ public class NPCController : MonoBehaviour
 
         if (clothing != null && clothingRenderer != null)
             clothingRenderer.sprite = clothing;
+    }
+
+    // Переводит NPC в режим ночного клиента: платит больше, но может обмануть.
+    public void ApplyNightMode(float coefficientMultiplier, float scamChance, TextAsset dialogue = null)
+    {
+        IsNightCustomer = true;
+        TradeCoefficient = Mathf.Clamp(TradeCoefficient * Mathf.Max(0.1f, coefficientMultiplier), 0.5f, 4f);
+        ScamChance = Mathf.Clamp01(scamChance);
+        if (dialogue != null) DialogueFile = dialogue;
     }
 
     // Убирает купленный предмет из ассортимента, чтобы его нельзя было купить дважды.

@@ -17,6 +17,8 @@ public class TradeSystem : MonoBehaviour
 
     public event Action OnBasketChanged;
     public event Action<NPCController, bool, float> OnTradeResult;
+    // (npc, запрошено, реально выплачено, обманул ли клиент)
+    public event Action<NPCController, float, float, bool> OnSaleCompleted;
 
     private readonly List<BasketItem> basket = new();
     public IReadOnlyList<BasketItem> Basket => basket;
@@ -72,8 +74,18 @@ public class TradeSystem : MonoBehaviour
 
         if (accepted)
         {
+            // Ночной клиент может обмануть и заплатить только часть суммы.
+            float paid = totalOffer;
+            bool scammed = false;
+            if (CurrentNPC.IsNightCustomer && CurrentNPC.ScamChance > 0f &&
+                UnityEngine.Random.value <= CurrentNPC.ScamChance)
+            {
+                scammed = true;
+                paid = Mathf.Round(totalOffer * UnityEngine.Random.Range(0.35f, 0.60f));
+            }
+
             // НАЧИСЛЯЕМ ДЕНЬГИ ИГРОКУ
-            if (PlayerWallet.Instance != null) PlayerWallet.Instance.AddMoney(totalOffer);
+            if (PlayerWallet.Instance != null) PlayerWallet.Instance.AddMoney(paid);
             else Debug.LogError("TradeSystem: PlayerWallet не найден в сцене — деньги не начислены.");
 
             // УНИЧТОЖАЕМ ПРЕДМЕТЫ ИЗ МИРА
@@ -85,6 +97,7 @@ public class TradeSystem : MonoBehaviour
 
             basket.Clear();
             OnBasketChanged?.Invoke();
+            OnSaleCompleted?.Invoke(CurrentNPC, totalOffer, paid, scammed);
         }
         return accepted;
     }
@@ -93,6 +106,19 @@ public class TradeSystem : MonoBehaviour
     public bool TryBuyItem(BasketItem item)
     {
         if (CurrentNPC == null || item == null) return false;
+
+        if (item.itemRef is GameObject go)
+        {
+            var gridItem = go.GetComponent<GridDrag2D>();
+            if (gridItem == null && item.itemRef is Component component) gridItem = component.GetComponent<GridDrag2D>();
+
+            // Не даём купить товар, если он физически не помещается в инвентарь.
+            if (gridItem != null && !gridItem.CanFit(gridItem.ItemSize.x, gridItem.ItemSize.y))
+            {
+                OnTradeResult?.Invoke(CurrentNPC, false, Mathf.Max(0f, item.marketPrice));
+                return false;
+            }
+        }
 
         if (PlayerWallet.Instance == null)
         {

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
@@ -47,20 +48,34 @@ public class scene_transition : MonoBehaviour
         if (audioSource != null && pressSound != null)
             audioSource.PlayOneShot(pressSound);
 
-        Invoke(nameof(LoadScene), loadDelay);
+        LoadScene();
     }
 
     private void LoadScene()
     {
         if (string.IsNullOrEmpty(sceneName))
         {
-            Debug.LogError("[PlayButton] Не задано имя сцены!");
+            Debug.LogError("[scene_transition] Не задано имя сцены!");
+            clicked = false;
+            button.interactable = true;
             return;
         }
 
-#if UNITY_EDITOR
-        UnityEditor.Selection.activeObject = null;
-#endif
+        if (SceneFader.Instance == null)
+        {
+            SceneManager.LoadScene(sceneName);
+            return;
+        }
+
+        StartCoroutine(LoadWithFade());
+    }
+
+    private IEnumerator LoadWithFade()
+    {
+        // SceneFader игнорирует новые переходы, пока идёт текущая анимация.
+        // Ждём её окончания, затем запускаем затемнение и смену сцены.
+        while (SceneFader.Instance != null && SceneFader.Instance.IsFading)
+            yield return null;
 
         if (SceneFader.Instance != null)
             SceneFader.Instance.FadeToScene(sceneName);
