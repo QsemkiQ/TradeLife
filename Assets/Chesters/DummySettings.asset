@@ -14,10 +14,49 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DummySettings
   dummyPrefabs:
   - {fileID: 8486658532163319768, guid: d363b3eaef6b18343a46e1f5eec98eaa, type: 3}
-  clothingPool: []
+  clothingPool:
+  - {fileID: 11400000, guid: e320667ca4ac48444800dfce90f78e24, type: 3}
+  - {fileID: 11400000, guid: 98a194c6f70620b46a0af657dabd8489, type: 3}
+  - {fileID: 11400000, guid: e01a1c0a195f80c46aaae2ef78fb4039, type: 3}
+  - {fileID: 11400000, guid: 667d0d84af607f94bbbf001d8e6bdf48, type: 3}
+  - {fileID: 11400000, guid: 53c93926446066c4e884695965fdf86c, type: 3}
+  - {fileID: 11400000, guid: e033bb8359254084685e843167bc6020, type: 3}
+  - {fileID: 11400000, guid: 1ab71dc7fce371849a617d32ab24ac84, type: 3}
+  - {fileID: 11400000, guid: c3acef34c4387eb499dbb3e15ff425f2, type: 3}
+  - {fileID: 11400000, guid: b1275fbd28f36a54e85f5131b8745e58, type: 3}
+  - {fileID: 11400000, guid: 15985b08b8c70e74daa4e42c3d39956e, type: 3}
+  - {fileID: 11400000, guid: e39513bdbec779a4dba98f0ecb3281fb, type: 3}
+  - {fileID: 11400000, guid: 6048ca229fb79ef4a9191e25f08a541e, type: 3}
+  - {fileID: 11400000, guid: 90b2bb8588be6c84a9806b9e8049547f, type: 3}
+  - {fileID: 11400000, guid: 35b9b3c924bed224886347fed0221d11, type: 3}
+  - {fileID: 11400000, guid: c5cd56a12b686bf409fa383432b50bdc, type: 3}
+  - {fileID: 11400000, guid: a7777de24c8927044a697dbf1bab8815, type: 3}
+  - {fileID: 11400000, guid: f9f633d1e7ffd904e8c877b8586637c3, type: 3}
+  - {fileID: 11400000, guid: e3a08f37561db4d40b017f1eadd49aeb, type: 3}
+  - {fileID: 11400000, guid: 257056e3bc811fe44aa74e70a219cbf9, type: 3}
   nameParts:
-  - "\u0411\u043E\u043C \u0411\u043E\u043C"
+  - "Алексей"
+  - "Смирнов"
+  - "Максим"
+  - "Иванов"
+  - "Иван"
+  - "Кузнецов"
+  - "Артём"
+  - "Петров"
+  - "Кирилл"
+  - "Сидоров"
+  - "Егор"
+  - "Морозов"
+  - "Никита"
+  - "Волков"
+  - "Павел"
+  - "Зайцев"
+  - "Роман"
+  - "Семёнов"
+  - "Денис"
+  - "Фёдоров"
   minCoefficient: 1
   maxCoefficient: 1.5
   dialogueFiles:
   - {fileID: 4900000, guid: a9f2ed87808a9b5479b484f85caf69a5, type: 3}
+  - {fileID: 4900000, guid: a1b2c3d4e5f60718293a4b5c6d7e8f90, type: 3}
